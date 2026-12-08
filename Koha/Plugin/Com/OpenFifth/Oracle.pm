@@ -38,14 +38,14 @@ use Text::CSV  qw( csv );
 use C4::Context;
 use C4::Log qw( logaction );
 
-our $VERSION         = '0.8.1';
+our $VERSION         = '0.8.2';
 
 our $metadata = {
     name => 'Oracle Finance Integration',
 
     author          => 'Open Fifth',
     date_authored   => '2025-04-24',
-    date_updated    => '2026-11-06',
+    date_updated    => '2026-12-08',
     minimum_version => '24.11.00.000',
     maximum_version => undef,
     version         => $VERSION,

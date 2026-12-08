@@ -7,6 +7,13 @@ use Koha::DateUtils qw( dt_from_string );
 use Koha::File::Transports;
 use File::Spec;
 use JSON qw( decode_json );
+use C4::Context;
+
+# C4::Context has no ->user method; the logged-in user lives in userenv.
+sub _submitting_user {
+    my $userenv = C4::Context->userenv;
+    return ( ref $userenv eq 'HASH' && $userenv->{id} ) ? $userenv->{id} : 'api';
+}
 
 =head1 API
 
@@ -140,7 +147,7 @@ sub upload {
 
             if ($upload_result) {
                 # Record submission
-                my $user = C4::Context->user || 'api';
+                my $user = _submitting_user();
                 if ($type eq 'invoices') {
                     $plugin->_mark_invoices_submitted($plugin->{_processed_invoices}, $filename, $user);
                 } else {
@@ -200,7 +207,7 @@ sub upload {
             close($fh);
 
             # Record submission
-            my $user = C4::Context->user || 'api';
+            my $user = _submitting_user();
             if ($type eq 'invoices') {
                 $plugin->_mark_invoices_submitted($plugin->{_processed_invoices}, $filename, $user);
             } else {
